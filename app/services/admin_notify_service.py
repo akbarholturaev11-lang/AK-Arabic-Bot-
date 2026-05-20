@@ -187,10 +187,10 @@ class AdminNotifyService:
         level = str(getattr(user, "level", None) or "-")
         return {
             "beginner": "0 dan",
-            "hsk1": "HSK1",
-            "hsk2": "HSK2",
-            "hsk3": "HSK3",
-            "hsk4": "HSK4",
+            "hsk1": "Arabic A1",
+            "hsk2": "Arabic A2",
+            "hsk3": "Arabic B1",
+            "hsk4": "Arabic B2",
         }.get(level, level)
 
     def _feedback_mode_label(self, user) -> str:

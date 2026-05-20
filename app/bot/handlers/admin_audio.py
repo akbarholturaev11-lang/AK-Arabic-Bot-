@@ -2,7 +2,7 @@
 
 Flow:
   /admin_audio
-    → HSK level tanlash
+    → Arabic level tanlash
       → Darslar ro'yxati (✅ audio bor / ❌ yo'q)
         → Dars tanlash → Audio turi tanlash (vocab / dialogue_1 / dialogue_2 …)
           → "Faylni yuboring" → Fayl → Saqlandi ✅ → Keyingi tur yoki keyingi dars
@@ -56,12 +56,12 @@ def _audio_types_for_lesson(lesson) -> list[str]:
 def _level_keyboard() -> InlineKeyboardMarkup:
     buttons = [
         [
-            InlineKeyboardButton(text="HSK 1", callback_data="adm_audio:level:hsk1"),
-            InlineKeyboardButton(text="HSK 2", callback_data="adm_audio:level:hsk2"),
+            InlineKeyboardButton(text="Arabic A1", callback_data="adm_audio:level:hsk1"),
+            InlineKeyboardButton(text="Arabic A2", callback_data="adm_audio:level:hsk2"),
         ],
         [
-            InlineKeyboardButton(text="HSK 3", callback_data="adm_audio:level:hsk3"),
-            InlineKeyboardButton(text="HSK 4", callback_data="adm_audio:level:hsk4"),
+            InlineKeyboardButton(text="Arabic B1", callback_data="adm_audio:level:hsk3"),
+            InlineKeyboardButton(text="Arabic B2", callback_data="adm_audio:level:hsk4"),
         ],
         [InlineKeyboardButton(text="📊 Statistika", callback_data="adm_audio:stats")],
     ]
@@ -141,7 +141,7 @@ async def admin_audio_entry(message: Message, state: FSMContext):
         return
     await state.clear()
     await message.answer(
-        "🎵 <b>Audio boshqaruv paneli</b>\n\nQaysi HSK darajasi?",
+        "🎵 <b>Audio boshqaruv paneli</b>\n\nQaysi Arabic darajasi?",
         reply_markup=_level_keyboard(),
         parse_mode="HTML",
     )
@@ -156,7 +156,7 @@ async def admin_audio_from_panel(callback: CallbackQuery, state: FSMContext):
     await state.clear()
     await callback.answer()
     await callback.message.edit_text(
-        "🎵 <b>Audio boshqaruv paneli</b>\n\nQaysi HSK darajasi?",
+        "🎵 <b>Audio boshqaruv paneli</b>\n\nQaysi Arabic darajasi?",
         reply_markup=_level_keyboard(),
         parse_mode="HTML",
     )
@@ -169,7 +169,7 @@ async def back_to_levels(callback: CallbackQuery, state: FSMContext):
         return
     await state.clear()
     await callback.message.edit_text(
-        "🎵 <b>Audio boshqaruv paneli</b>\n\nQaysi HSK darajasi?",
+        "🎵 <b>Audio boshqaruv paneli</b>\n\nQaysi Arabic darajasi?",
         reply_markup=_level_keyboard(),
         parse_mode="HTML",
     )

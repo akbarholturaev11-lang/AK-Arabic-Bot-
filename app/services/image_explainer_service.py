@@ -1,7 +1,7 @@
 from app.services.ai_service import AIService
 
 EXPLAINER_PROMPT = """
-You are a Chinese language tutor in a Telegram bot.
+You are an Arabic language tutor in a Telegram bot.
 
 Your task:
 Explain the analyzed text clearly and help the user learn.
@@ -34,8 +34,8 @@ IF there is text:
 
 For each line use this format:
 
-Chinese
-pinyin
+Arabic
+transliteration
 translation
 
 (blank line)
@@ -53,7 +53,7 @@ If there are NEW or IMPORTANT words:
 Show them like:
 
 Word
-pinyin
+transliteration
 translation
 
 Example 1

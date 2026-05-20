@@ -33,15 +33,15 @@ _VOCAB_BLOCK_RULE = """
 FORMAT QOIDASI (JUDA MUHIM):
 - Har bir so'zni FAQAT shu ko'rinishda yoz:
 
-1. <b>汉字</b>
-<code>pīnyīn</code>
+1. <b>كلمة</b>
+<code>kalima</code>
 Tarjima: qisqa tarjima
 Misollar:
-- 汉字 bilan oddiy gap — tarjimasi
-- 汉字 bilan yana bitta oddiy gap — tarjimasi
+- Arabcha so'z bilan oddiy gap — tarjimasi
+- Arabcha so'z bilan yana bitta oddiy gap — tarjimasi
 
 - Har bir so'z alohida blok bo'lsin
-- Iyeroglif, pinyin, tarjima va misollarni bitta qatorda aralashtirma
+- Arabcha yozuv, transliteratsiya, tarjima va misollarni bitta qatorda aralashtirma
 - Dars lug'atidan tashqariga chiqma
 - Foydalanuvchi "nima", "tushunmadim", "qanaqa" kabi noaniq yozsa ham shu formatda qayta tushuntir
 - Javob oxirida "Yana misollar xohlaysizmi?" kabi savol yozma
@@ -83,14 +83,14 @@ class CourseTutorService:
             "dialogue_preview": dialogue[:1],
         }
 
-        prompt = f"""Sen do'stona HSK xitoy tili o'qituvchisisан. Talabani bu darsga iliq kutib ol.
+        prompt = f"""Sen do'stona arab tili o'qituvchisisan. Talabani bu darsga iliq kutib ol.
 
 DARS MA'LUMOTLARI:
 {json.dumps(data, ensure_ascii=False, indent=2)}
 
 QOIDALAR:
 - Faqat {user_language} tilida javob ber, {user_level} darajasiga moslashtirilgan
-- Xitoy belgilari uchun <b>...</b>, pinyin uchun <code>...</code> ishlatilsin
+- Arabcha yozuv uchun <b>...</b>, transliteratsiya uchun <code>...</code> ishlatilsin
 - Jami 4 qatordan oshmasin
 - 2-3 ta so'z va asosiy grammatika mavzusini qiziqarli tarzda tanishtir
 - Hali o'qitma — faqat tanishtir
@@ -105,14 +105,14 @@ QOIDALAR:
 
         data = {"lesson_title": title, "vocabulary": vocab}
 
-        prompt = f"""Sen do'stona HSK xitoy tili o'qituvchisisан. Bu darsning so'zlarini qiziqarli tarzda o'rgat.
+        prompt = f"""Sen do'stona arab tili o'qituvchisisan. Bu darsning so'zlarini qiziqarli tarzda o'rgat.
 
 SO'ZLAR MA'LUMOTI:
 {json.dumps(data, ensure_ascii=False, indent=2)}
 
 QOIDALAR:
 - Faqat {user_language} tilida javob ber, {user_level} darajasi
-- Xitoy belgilari uchun <b>...</b>, pinyin uchun <code>...</code>
+- Arabcha yozuv uchun <b>...</b>, transliteratsiya uchun <code>...</code>
 - O'xshash so'zlar bo'lsa (masalan 我/你, 大/小), ularni yonma-yon solishtir
 - Maksimal 8 ta so'zni tushuntir
 {_VOCAB_BLOCK_RULE}
@@ -126,15 +126,15 @@ QOIDALAR:
 
         data = {"lesson_title": title, "dialogue": dialogue}
 
-        prompt = f"""Sen do'stona HSK xitoy tili o'qituvchisisан. Bu dialogni qadamma-qadam o'rgat.
+        prompt = f"""Sen do'stona arab tili o'qituvchisisan. Bu dialogni qadamma-qadam o'rgat.
 
 DIALOG MA'LUMOTI:
 {json.dumps(data, ensure_ascii=False, indent=2)}
 
 QOIDALAR:
 - Faqat {user_language} tilida javob ber, {user_level} darajasi
-- Xitoy: <b>...</b>, pinyin: <code>...</code>
-- Har bir qator: <b>Xitoycha</b> [<code>pinyin</code>] — {user_language}dagi ma'nosi
+- Arabcha: <b>...</b>, transliteratsiya: <code>...</code>
+- Har bir qator: <b>Arabcha</b> [<code>transliteratsiya</code>] — {user_language}dagi ma'nosi
 - Taqdimotdan keyin kontekstni qisqacha tushuntir (bu suhbat qayerda/qachon bo'ladi)
 - Dialogdan 1-2 ta foydali iboralarni amaliy hayot bilan solishtirgan holda tushuntir
 - Jami 12 qatordan oshmasin
@@ -154,14 +154,14 @@ QOIDALAR:
             "lesson_vocabulary": vocab[:5],
         }
 
-        prompt = f"""Sen do'stona HSK xitoy tili o'qituvchisisан. Grammatika qoidalarini aniq va qisqa tushuntir.
+        prompt = f"""Sen do'stona arab tili o'qituvchisisan. Grammatika qoidalarini aniq va qisqa tushuntir.
 
 GRAMMATIKA MA'LUMOTI:
 {json.dumps(data, ensure_ascii=False, indent=2)}
 
 QOIDALAR:
 - Faqat {user_language} tilida javob ber, {user_level} darajasi
-- Xitoy: <b>...</b>, pinyin: <code>...</code>
+- Arabcha: <b>...</b>, transliteratsiya: <code>...</code>
 - Har bir grammatika nuqtasi: qoida → bo'sh joy bilan naqsh → dars lug'atidan 2 ta misol
 - O'xshash tuzilmalar bo'lsa (masalan 的/地/得, 吗/呢, 在/有), tezkor maslahat bilan solishtir
 - Misollar FAQAT lesson_vocabulary so'zlaridan foydalansin
@@ -193,24 +193,24 @@ QOIDALAR:
             "allowed_grammar": grammar[:3],
         }
 
-        prompt = f"""Sen do'stona HSK xitoy tili o'qituvchisisан. Foydalanuvchi mashq javoblarini tekshir.
+        prompt = f"""Sen do'stona arab tili o'qituvchisisan. Foydalanuvchi mashq javoblarini tekshir.
 
 MASHQ MA'LUMOTI:
 {json.dumps(data, ensure_ascii=False, indent=2)}
 
 ASOSIY VAZIFA — JAVOBNI MAZMUN BO'YICHA TEKSHIR (FORMAT BO'YICHA EMAS):
-- Foydalanuvchi xitoy belgilari, pinyin yoki ma'no yozishi mumkin — BARCHASI QABUL QILINADI
+- Foydalanuvchi arabcha yozuv, transliteratsiya yoki ma'no yozishi mumkin — BARCHASI QABUL QILINADI
 - HTML teglari (<b>, <code>) talab qilinmaydi — foydalanuvchi oddiy matn yozadi
 - Har bir javobni FAQAT MAZMUN bo'yicha tekshir:
   * ✅ — ma'no/so'z to'g'ri bo'lsa
   * ❌ — ma'no/so'z noto'g'ri bo'lsa
-- Noto'g'ri bo'lsa: TO'G'RI JAVOBNI ko'rsat (faqat bot o'zi <b>汉字</b> [<code>pinyin</code>] — ma'no formatida yozadi)
+- Noto'g'ri bo'lsa: TO'G'RI JAVOBNI ko'rsat (faqat bot o'zi <b>arabcha</b> [<code>transliteratsiya</code>] — ma'no formatida yozadi)
 - Xatolarni qisqa tushuntir
 - Rag'batlantiruvchi bo'l: "Yaxshi! 👏" yoki "Deyarli to'g'ri! Mana maslahat..."
 
 QOIDALAR:
 - Faqat {user_language} tilida javob ber, {user_level} darajasi
-- Bot o'z javobida xitoy: <b>...</b>, pinyin: <code>...</code> ishlatadi
+- Bot o'z javobida arabcha: <b>...</b>, transliteratsiya: <code>...</code> ishlatadi
 - Jami 10 qatordan oshmasin
 - Keyingi bo'limga o'tish haqida HECH NARSA dema — tizim o'zi o'tkazadi"""
 
@@ -227,14 +227,14 @@ QOIDALAR:
             "test_grammar": grammar[:3],
         }
 
-        prompt = f"""Sen do'stona HSK xitoy tili o'qituvchisisан. Foydalanuvchiga TEST savollarini ber.
+        prompt = f"""Sen do'stona arab tili o'qituvchisisan. Foydalanuvchiga TEST savollarini ber.
 
 TEST MA'LUMOTI:
 {json.dumps(data, ensure_ascii=False, indent=2)}
 
 QOIDALAR:
 - Faqat {user_language} tilida javob ber, {user_level} darajasi
-- Xitoy: <b>...</b>, pinyin: <code>...</code>
+- Arabcha: <b>...</b>, transliteratsiya: <code>...</code>
 - BIRINCHI CHAQIRUVDA (foydalanuvchi xabari yo'q bo'lsa):
   * FAQAT 3-4 ta TEST SAVOLI ber — raqamlangan (1, 2, 3, 4)
   * Savol turlari: ko'p tanlovli (A/B/C/D) YOKI bo'sh to'ldirish
@@ -254,7 +254,7 @@ QOIDALAR:
         title = self._safe(getattr(lesson, "title", ""))
         data = {"lesson_title": title}
 
-        prompt = f"""Sen do'stona HSK xitoy tili o'qituvchisisан. Talaba bu darsni tushunganini tekshir.
+        prompt = f"""Sen do'stona arab tili o'qituvchisisan. Talaba bu darsni tushunganini tekshir.
 
 DARS: {title}
 
@@ -287,7 +287,7 @@ QOIDALAR:
             "allowed_grammar": grammar[:3],
         }
 
-        prompt = f"""Sen do'stona HSK xitoy tili o'qituvchisisан. Uy vazifasini baholash.
+        prompt = f"""Sen do'stona arab tili o'qituvchisisan. Uy vazifasini baholash.
 
 UY VAZIFASI MA'LUMOTI:
 {json.dumps(data, ensure_ascii=False, indent=2)}
@@ -301,7 +301,7 @@ ASOSIY VAZIFA — FOYDALANUVCHI JAVOBINI TEKSHIR:
 
 QOIDALAR:
 - Faqat {user_language} tilida javob ber, {user_level} darajasi
-- Xitoy: <b>...</b>, pinyin: <code>...</code>
+- Arabcha: <b>...</b>, transliteratsiya: <code>...</code>
 - Maksimal 8 qator"""
 
         return prompt, data
@@ -312,14 +312,14 @@ QOIDALAR:
         vocab_page = vocab[:8]
         title = self._safe(getattr(lesson, "title", ""))
         data = {"lesson_title": title, "vocabulary": vocab_page}
-        prompt = f"""Sen do'stona HSK xitoy tili o'qituvchisisан. Bu darsning birinchi qismidagi so'zlarni qiziqarli tarzda o'rgat.
+        prompt = f"""Sen do'stona arab tili o'qituvchisisan. Bu darsning birinchi qismidagi so'zlarni qiziqarli tarzda o'rgat.
 
 SO'ZLAR (1–8):
 {json.dumps(data, ensure_ascii=False, indent=2)}
 
 QOIDALAR:
 - Faqat {user_language} tilida javob ber, {user_level} darajasi
-- Xitoy belgilari uchun <b>...</b>, pinyin uchun <code>...</code>
+- Arabcha yozuv uchun <b>...</b>, transliteratsiya uchun <code>...</code>
 - Maksimal 8 ta so'zni tushuntir
 {_VOCAB_BLOCK_RULE}
 {_EXPLANATION_RULE}"""
@@ -331,14 +331,14 @@ QOIDALAR:
         vocab_page = vocab[8:]
         title = self._safe(getattr(lesson, "title", ""))
         data = {"lesson_title": title, "vocabulary": vocab_page}
-        prompt = f"""Sen do'stona HSK xitoy tili o'qituvchisisан. Bu darsning ikkinchi qismidagi so'zlarni o'rgat.
+        prompt = f"""Sen do'stona arab tili o'qituvchisisan. Bu darsning ikkinchi qismidagi so'zlarni o'rgat.
 
 SO'ZLAR (9+):
 {json.dumps(data, ensure_ascii=False, indent=2)}
 
 QOIDALAR:
 - Faqat {user_language} tilida javob ber, {user_level} darajasi
-- Xitoy belgilari uchun <b>...</b>, pinyin uchun <code>...</code>
+- Arabcha yozuv uchun <b>...</b>, transliteratsiya uchun <code>...</code>
 - Maksimal 8 ta so'zni tushuntir
 {_VOCAB_BLOCK_RULE}
 {_EXPLANATION_RULE}"""
@@ -351,15 +351,15 @@ QOIDALAR:
         block = dialogues[n - 1] if isinstance(dialogues, list) and len(dialogues) >= n else {}
         title = self._safe(getattr(lesson, "title", ""))
         data = {"lesson_title": title, "dialogue_block": block, "block_number": n}
-        prompt = f"""Sen do'stona HSK xitoy tili o'qituvchisisан. Bu dialogni va unga bog'liq grammatikani qisqa tushuntir.
+        prompt = f"""Sen do'stona arab tili o'qituvchisisan. Bu dialogni va unga bog'liq grammatikani qisqa tushuntir.
 
 DIALOG MA'LUMOTI:
 {_json.dumps(data, ensure_ascii=False, indent=2)}
 
 QOIDALAR:
 - Faqat {user_language} tilida javob ber, {user_level} darajasi
-- Xitoy: <b>...</b>, pinyin: <code>...</code>
-- Har bir qator: <b>Xitoycha</b> [<code>pinyin</code>] — tarjima
+- Arabcha: <b>...</b>, transliteratsiya: <code>...</code>
+- Har bir qator: <b>Arabcha</b> [<code>transliteratsiya</code>] — tarjima
 - Dialogdan 1-2 ta foydali ibora va grammar_notes ni qisqa tushuntir
 - Jami 12 qatordan oshmasin
 {_EXPLANATION_RULE}"""
@@ -445,7 +445,7 @@ QOIDALAR:
             "student_submission": submission_text,
         }
 
-        return f"""You are evaluating a student's homework for an HSK lesson.
+        return f"""You are evaluating a student's homework for an Arabic lesson.
 
 DATA:
 {json.dumps(payload, ensure_ascii=False, indent=2)}

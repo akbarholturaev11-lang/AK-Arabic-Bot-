@@ -22,11 +22,23 @@ class AIService:
         self.client = AsyncOpenAI(api_key=settings.OPENAI_API_KEY)
         self.prompt_path = Path("app/prompts/qa_system.txt")
 
+    def _display_level(self, user_level: str) -> str:
+        level_labels = {
+            "beginner": "beginner",
+            "az0": "beginner",
+            "hsk1": "Arabic A1",
+            "hsk2": "Arabic A2",
+            "hsk3": "Arabic B1",
+            "hsk4": "Arabic B2",
+        }
+        normalized_level = (user_level or "").strip().lower()
+        return level_labels.get(normalized_level, user_level)
+
     def _build_system_prompt(self, user_language: str, user_level: str) -> str:
         template = self.prompt_path.read_text(encoding="utf-8")
         return template.format(
             user_language=user_language,
-            user_level=user_level,
+            user_level=self._display_level(user_level),
         )
 
     def _usage_value(self, usage, *names: str) -> int:
@@ -191,9 +203,9 @@ class AIService:
         primary_lang = lang_labels.get(user_language, "Russian")
         prompt = (
             "Transcribe this Telegram voice message. Do not translate it. "
-            f"The user's interface language is {primary_lang}, and their Chinese level is {user_level}. "
-            "The audio is likely in the user's interface language or Chinese. "
-            "Preserve Chinese characters, pinyin, names, numbers, and short mixed-language phrases carefully. "
+            f"The user's interface language is {primary_lang}, and their Arabic level is {self._display_level(user_level)}. "
+            "The audio is likely in the user's interface language or Arabic. "
+            "Preserve Arabic script, transliteration, names, numbers, and short mixed-language phrases carefully. "
             "If speech is unclear, transcribe only what you can hear."
         )
 
@@ -242,18 +254,23 @@ class AIService:
         }
         target_lang = lang_labels.get(user_language, "Russian")
         model = "gpt-4o-mini"
-        has_chinese = any("\u4e00" <= char <= "\u9fff" for char in transcript)
+        has_arabic = any(
+            "\u0600" <= char <= "\u06ff"
+            or "\u0750" <= char <= "\u077f"
+            or "\u08a0" <= char <= "\u08ff"
+            for char in transcript
+        )
         direction = (
-            f"The latest transcript contains Chinese. Translate only the latest transcript into {target_lang}."
-            if has_chinese
-            else "The latest transcript is not Chinese. Interpret only the latest transcript into natural Simplified Chinese."
+            f"The latest transcript contains Arabic. Translate only the latest transcript into {target_lang}."
+            if has_arabic
+            else "The latest transcript is not Arabic. Interpret only the latest transcript into natural Arabic."
         )
 
         messages = [
             {
                 "role": "system",
                 "content": (
-                    "You are a context-aware Chinese conversation interpreter for real-life dialogue. "
+                    "You are a context-aware Arabic conversation interpreter for real-life dialogue. "
                     f"The user's interface language is {target_lang}. "
                     f"{direction} "
                     "Use recent context only to resolve pronouns, tone, missing objects, and situation. "

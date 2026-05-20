@@ -11,7 +11,7 @@ from aiogram.types import (
 from sqlalchemy import select, func
 from app.db.models.user import User
 
-from app.config import settings
+from app.config import COURSE_MODE_ENABLED, settings
 from app.repositories.user_repo import UserRepository
 from app.bot.handlers.subscription import build_subscription_main_text_for_user
 from app.bot.keyboards.subscription import subscription_main_keyboard, payment_method_keyboard
@@ -66,13 +66,25 @@ def _status_label(status: str, lang: str) -> str:
     }.get(status, status)
 
 
+def _level_label(level: str | None) -> str:
+    labels = {
+        "beginner": "0 dan",
+        "az0": "0 dan",
+        "hsk1": "Arabic A1",
+        "hsk2": "Arabic A2",
+        "hsk3": "Arabic B1",
+        "hsk4": "Arabic B2",
+    }
+    key = (level or "").strip().lower()
+    return labels.get(key, level or "—")
+
 
 def _profile_text(user, lang: str) -> str:
     from html import escape
 
     full_name = escape(str(getattr(user, "full_name", "—") or "—"))
     language = escape(str(getattr(user, "language", "—") or "—"))
-    level = escape(str(getattr(user, "level", "—") or "—"))
+    level = escape(_level_label(getattr(user, "level", None)))
     status_raw = str(getattr(user, "status", "—") or "—")
     learning_mode = escape(str(getattr(user, "learning_mode", "—") or "—"))
 
@@ -247,7 +259,6 @@ def profile_menu_keyboard(lang: str) -> InlineKeyboardMarkup:
             ],
             [
                 InlineKeyboardButton(text=l["level"], callback_data="profile_menu:level"),
-                InlineKeyboardButton(text=l["course"], callback_data="profile_menu:course"),
             ],
             [
                 InlineKeyboardButton(text=l["qa"], callback_data="profile_menu:qa"),
@@ -382,7 +393,7 @@ async def command_level_callback_handler(callback: CallbackQuery, session):
     except Exception:
         pass
 
-    level_label = level.upper() if level.startswith("hsk") else level
+    level_label = _level_label(level)
 
     if lang == "tj":
         msg = f"✅ Дараҷа нав шуд: {level_label}"
@@ -566,6 +577,14 @@ async def profile_menu_level(callback: CallbackQuery, state: FSMContext, session
 @router.callback_query(F.data == "profile_menu:course")
 async def profile_menu_course(callback: CallbackQuery, state: FSMContext, session):
     from app.bot.handlers.course import run_course_entry_flow
+    if not COURSE_MODE_ENABLED:
+        user = await UserRepository(session).get_by_telegram_id(callback.from_user.id)
+        lang = user.language if user and user.language else "ru"
+        await state.update_data(pending_voice_transcript=None, pending_voice_message_id=None)
+        await callback.answer()
+        await callback.message.answer(t("course_disabled_message", lang))
+        return
+
     await state.update_data(pending_voice_transcript=None, pending_voice_message_id=None)
     await callback.answer()
     await run_course_entry_flow(

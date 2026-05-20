@@ -48,14 +48,8 @@ async def _block_if_course_disabled(callback, session):
         except:
             pass
 
-        msg_map = {
-            "uz": "🚧 Kurs rejimi hozircha ishlab chiqilmoqda. Tez orada mavjud bo‘ladi.",
-            "ru": "🚧 Режим курса сейчас в разработке. Скоро будет доступен.",
-            "tj": "🚧 Реҷаи курс ҳоло дар навсози аст. Ба зудӣ дастрас мешавад.",
-        }
-
         await callback.answer()
-        await callback.message.answer(msg_map.get(lang, msg_map["ru"]))
+        await callback.message.answer(t("course_disabled_message", lang))
         return True
     return False
 
@@ -511,13 +505,7 @@ async def course_command_handler(message: Message, state: FSMContext, session):
         except:
             pass
 
-        msg_map = {
-            "uz": "🚧 Kurs rejimi hozircha ishlab chiqilmoqda. Tez orada mavjud bo‘ladi.",
-            "ru": "🚧 Режим курса сейчас в разработке. Скоро будет доступен.",
-            "tj": "🚧 Реҷаи курс ҳоло дар таҳия аст. Ба зудӣ дастрас мешавад.",
-        }
-
-        await message.answer(msg_map.get(lang, msg_map["ru"]))
+        await message.answer(t("course_disabled_message", lang))
         return
 
     await run_course_entry_flow(
@@ -1235,6 +1223,9 @@ from app.repositories.course_audio_repo import CourseAudioRepository
 
 async def _send_audio_file(callback: CallbackQuery, session, audio_type: str):
     """DB dan file_id topib yuboradi, yo'q bo'lsa foydalanuvchi tilida xabar ko'rsatadi."""
+    if await _block_if_course_disabled(callback, session):
+        return
+
     user_repo = UserRepository(session)
     engine = CourseEngineService(session)
 
@@ -1290,6 +1281,9 @@ async def course_audio_dialogue_handler(callback: CallbackQuery, session):
 
 @router.callback_query(F.data.startswith("course:set_tz:"))
 async def course_set_timezone_handler(callback: CallbackQuery, session):
+    if await _block_if_course_disabled(callback, session):
+        return
+
     user_repo = UserRepository(session)
     engine = CourseEngineService(session)
 
