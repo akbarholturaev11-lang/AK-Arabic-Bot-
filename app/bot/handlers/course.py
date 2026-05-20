@@ -1309,6 +1309,7 @@ async def course_set_timezone_handler(callback: CallbackQuery, session):
         3: "UTC+3 🇸🇦 Риёз",
         4: "UTC+4 🇦🇪 Дубай",
         5: "UTC+5 🇺🇿🇹🇯 Тошкент/Душанбе",
+        8: "UTC+8 🇨🇳 Пекин",
     }
     tz_label = tz_labels.get(tz_offset, f"UTC+{tz_offset}")
     time_str = progress.reminder_time.strftime("%H:%M")
