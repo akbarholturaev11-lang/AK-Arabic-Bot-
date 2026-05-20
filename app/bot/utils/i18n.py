@@ -578,7 +578,7 @@ COURSE_I18N = {
         "course_reminder_disabled": "❌ Ёдраскунак хомӯш шуд.",
         "course_reminder_choose_time": "⏰ Вақти ёдраскунакро интихоб кунед.",
         "course_reminder_saved": "✅ Вақти ёдраскунак нигоҳ дошта шуд.",
-        "course_reminder_text": "⏰ <b>Вақти дарс расид!</b>\n\n<blockquote>Дар дарси гузашта шумо <b>{vocab}</b> калима ва <b>{dialogues}</b> диалог омӯхтед.\n📚 Имрӯз ҳам давом диҳед — ҳар рӯз 15 дақиқа натиҷа медиҳад.</blockquote>",
+        "course_reminder_text": "⏰ <b>Вақти машқи арабӣ расид!</b>\n\n<blockquote>Имрӯз 5-10 дақиқа арабӣ машқ кунед: як калима, як ҷумла ё савол фиристед.</blockquote>",
         "course_weekly_progress_text": "🔥 <b>Пешрафти ҳафтаина</b>\n\n<blockquote>Ин ҳафта: <b>{lessons}</b> дарс, <b>{vocab}</b> калима, <b>{dialogues}</b> диалог.\nҲамагӣ анҷомшуда: <b>{total_lessons}</b> дарс.\n\nҲамин суръатро нигоҳ доред — пешрафт ҷамъ мешавад.</blockquote>",
 
         "course_no_lesson_found": "Дарс пайдо нашуд.",
@@ -739,7 +739,7 @@ COURSE_I18N = {
         "course_reminder_disabled": "❌ Напоминание выключено.",
         "course_reminder_choose_time": "⏰ Выберите время напоминания.",
         "course_reminder_saved": "✅ Время напоминания сохранено.",
-        "course_reminder_text": "⏰ <b>Время урока!</b>\n\n<blockquote>В прошлом уроке вы выучили <b>{vocab}</b> слов и <b>{dialogues}</b> диалогов.\n📚 Продолжайте сегодня — 15 минут в день дают результат.</blockquote>",
+        "course_reminder_text": "⏰ <b>Время практики арабского!</b>\n\n<blockquote>Позанимайтесь 5-10 минут: отправьте арабское слово, фразу или вопрос.</blockquote>",
         "course_weekly_progress_text": "🔥 <b>Недельный прогресс</b>\n\n<blockquote>За неделю: <b>{lessons}</b> уроков, <b>{vocab}</b> слов, <b>{dialogues}</b> диалогов.\nВсего завершено: <b>{total_lessons}</b> уроков.\n\nДержите темп — прогресс накапливается.</blockquote>",
 
         "course_no_lesson_found": "Урок не найден.",
@@ -897,7 +897,7 @@ COURSE_I18N = {
         "course_reminder_disabled": "❌ Eslatma o’chirildi.",
         "course_reminder_choose_time": "⏰ Eslatma vaqtini tanlang.",
         "course_reminder_saved": "✅ Eslatma vaqti saqlandi.",
-        "course_reminder_text": "⏰ <b>Dars vaqti keldi!</b>\n\n<blockquote>O’tgan darsda siz <b>{vocab}</b> ta so’z va <b>{dialogues}</b> ta dialog o’rgandingiz.\n📚 Bugun ham davom eting — har kun 15 daqiqa natija beradi.</blockquote>",
+        "course_reminder_text": "⏰ <b>Arabcha mashq vaqti keldi!</b>\n\n<blockquote>Bugun 5-10 daqiqa arabcha mashq qiling: bitta so’z, gap yoki savol yuboring.</blockquote>",
         "course_weekly_progress_text": "🔥 <b>Haftalik progress</b>\n\n<blockquote>Bu hafta: <b>{lessons}</b> ta dars, <b>{vocab}</b> ta so’z, <b>{dialogues}</b> ta dialog.\nJami tugatilgan: <b>{total_lessons}</b> ta dars.\n\nShu tempni ushlang — progress yig’ilib boradi.</blockquote>",
 
         "course_choose_lesson": "Qaysi darsdan boshlamoqchisiz?",

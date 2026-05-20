@@ -792,15 +792,6 @@ async def handle_text_message(message: Message, state: FSMContext, session):
         reminder_engine = CourseEngineService(session)
         reminder_progress = await reminder_engine.progress_repo.get_by_user_id(user.id)
         if reminder_progress and reminder_progress.waiting_for == "reminder_setup":
-            if not COURSE_MODE_ENABLED:
-                await reminder_engine.progress_repo.set_waiting_for(reminder_progress, "none")
-                await session.commit()
-                await message.answer(
-                    t("course_disabled_message", user_lang),
-                    reply_markup=main_menu_keyboard(user_lang),
-                )
-                return
-
             msg_text = (message.text or "").strip()
             cancel_map = {"uz": "❌ Bekor qilish", "ru": "❌ Отмена", "tj": "❌ Бекор кардан"}
             if msg_text == cancel_map.get(user_lang, "❌ Отмена"):

@@ -1281,9 +1281,6 @@ async def course_audio_dialogue_handler(callback: CallbackQuery, session):
 
 @router.callback_query(F.data.startswith("course:set_tz:"))
 async def course_set_timezone_handler(callback: CallbackQuery, session):
-    if await _block_if_course_disabled(callback, session):
-        return
-
     user_repo = UserRepository(session)
     engine = CourseEngineService(session)
 
@@ -1308,7 +1305,11 @@ async def course_set_timezone_handler(callback: CallbackQuery, session):
     progress.reminder_tz_offset = tz_offset
     await session.commit()
 
-    tz_labels = {3: "UTC+3 🇷🇺 Москва", 5: "UTC+5 🇺🇿🇹🇯 Тошкент/Душанбе", 8: "UTC+8 🇨🇳 Пекин"}
+    tz_labels = {
+        3: "UTC+3 🇸🇦 Риёз",
+        4: "UTC+4 🇦🇪 Дубай",
+        5: "UTC+5 🇺🇿🇹🇯 Тошкент/Душанбе",
+    }
     tz_label = tz_labels.get(tz_offset, f"UTC+{tz_offset}")
     time_str = progress.reminder_time.strftime("%H:%M")
 

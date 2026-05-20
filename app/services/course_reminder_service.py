@@ -13,12 +13,12 @@ from app.services.course_progress_summary_service import CourseProgressSummarySe
 
 def _reminder_keyboard(lang: str):
     labels = {
-        "uz": "📖 Darsni davom ettirish",
-        "ru": "📖 Продолжить урок",
-        "tj": "📖 Идома додани дарс",
+        "uz": "💬 Arabcha savol berish",
+        "ru": "💬 Задать вопрос по арабскому",
+        "tj": "💬 Саволи арабӣ додан",
     }
     builder = InlineKeyboardBuilder()
-    builder.button(text=labels.get(lang, labels["ru"]), callback_data="course:continue")
+    builder.button(text=labels.get(lang, labels["ru"]), callback_data="mode:qa")
     return builder.as_markup()
 
 
